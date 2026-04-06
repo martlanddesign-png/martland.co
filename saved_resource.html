@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)https://fiddle.jshell.net/3egsLwyq/show/?editor_console= -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title></title>
+    
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <script type="text/javascript" src="./dummy.js.download"></script>
+
+
+
+    <style id="compiled-css" type="text/css">
+      /* 🔥 GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #0a0a0a;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* 🔥 NAVBAR */
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+nav a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: #ccc;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: gold;
+}
+
+/* 🚀 HERO SECTION */
+.hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') no-repeat center/cover;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero .overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+}
+
+.hero p {
+  margin: 20px 0;
+  color: #ccc;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: gold;
+  color: black;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+/* 👑 ABOUT */
+.about {
+  padding: 120px 10%;
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.about p {
+  max-width: 700px;
+  margin: auto;
+  color: #aaa;
+}
+
+/* ⚡ SERVICES */
+.services {
+  padding: 100px 10%;
+  text-align: center;
+}
+
+.services h2 {
+  margin-bottom: 50px;
+}
+
+.service-box {
+  background: rgba(255,255,255,0.05);
+  padding: 30px;
+  margin: 20px;
+  border-radius: 20px;
+  display: inline-block;
+  width: 250px;
+  transition: 0.4s;
+  backdrop-filter: blur(10px);
+}
+
+.service-box i {
+  font-size: 30px;
+  margin-bottom: 15px;
+  color: gold;
+}
+
+.service-box:hover {
+  transform: translateY(-10px) scale(1.05);
+  background: rgba(255,255,255,0.1);
+}
+
+/* 🧠 EXPERIENCE */
+.experience {
+  padding: 100px 10%;
+  text-align: center;
+  background: #111;
+}
+
+.experience p {
+  max-width: 800px;
+  margin: auto;
+  color: #bbb;
+}
+
+/* 🖼 PROJECTS */
+.projects {
+  padding: 100px 10%;
+  text-align: center;
+}
+
+.project-card {
+  background: rgba(255,255,255,0.05);
+  margin: 20px;
+  padding: 30px;
+  border-radius: 15px;
+  display: inline-block;
+  width: 260px;
+  transition: 0.4s;
+}
+
+.project-card:hover {
+  transform: scale(1.08);
+}
+
+/* 🎵 MUSIC */
+.music {
+  padding: 80px;
+  text-align: center;
+  background: #000;
+}
+
+.music i {
+  font-size: 40px;
+  color: gold;
+  margin-bottom: 10px;
+}
+
+/* 📩 CONTACT */
+.contact {
+  padding: 120px 10%;
+  text-align: center;
+  background: #111;
+}
+
+/* 🔥 FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: black;
+  color: #777;
+}
+
+/* ✨ ANIMATIONS */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+      /* EOS */
+    </style>
+
+    <style type="text/css">
+      :root {
+        color-scheme: light;
+      }
+    </style>
+
+    <script id="insert"></script>
+
+      <script src="./stringify.js.download" charset="utf-8"></script>
+      <script>
+        const customConsole = (w) => {
+          const pushToConsole = (payload, type) => {
+            w.parent.postMessage({
+              console: {
+                payload: stringify(payload),
+                type:    type
+              }
+            }, "*")
+          }
+
+          w.onerror = (message, url, line, column) => {
+            // IMPORTANT: the line needs to correspond with the REF:LINE
+            // unfortunately this number needs to be altered every time this view is changed
+            line = line - 117
+            if (line < 0){
+              pushToConsole(message, "error")
+            } else {
+              pushToConsole(`[Line ${line}] ${message}`, "error")
+              // pushToConsole(`[${line}:${column}] ${message}`, "error")
+            }
+          }
+
+          let console = (function(systemConsole){
+            return {
+              log: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "log")
+                systemConsole.log.apply(this, args)
+              },
+              info: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "info")
+                systemConsole.info.apply(this, args)
+              },
+              warn: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "warn")
+                systemConsole.warn.apply(this, args)
+              },
+              error: function(){
+                let args = Array.from(arguments) // REF:LINE
+                pushToConsole(args, "error")
+                systemConsole.error.apply(this, args)
+              },
+              system: function(arg){
+                pushToConsole(arg, "system")
+              },
+              clear: function(){
+                systemConsole.clear.apply(this, {})
+              },
+              time: function(){
+                let args = Array.from(arguments)
+                systemConsole.time.apply(this, args)
+              },
+              assert: function(assertion, label){
+                if (!assertion){
+                  pushToConsole(label, "log")
+                }
+
+                let args = Array.from(arguments)
+                systemConsole.assert.apply(this, args)
+              }
+            }
+          }(window.console))
+
+          window.console = { ...window.console, ...console }
+
+          console.system("Running fiddle")
+        }
+
+        if (window.parent){
+          customConsole(window)
+        }
+      </script>
+  </head>
+  <body style="opacity: 1; transition: opacity 1.5s;">
+    
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martland.co | Digital Excellence</title>
+
+<!-- Fonts -->
+<link href="./css2" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="./all.min.css">
+
+<link rel="stylesheet" href="./style.css">
+
+
+
+
+<!-- 🔥 NAVBAR -->
+<header style="background: rgba(0, 0, 0, 0.4); box-shadow: none;">
+  <div class="logo">Martland Design</div>
+  <nav>
+    <a href="https://fiddle.jshell.net/3egsLwyq/show/?editor_console=#">Home</a>
+    <a href="https://fiddle.jshell.net/3egsLwyq/show/?editor_console=#about">About</a>
+    <a href="https://fiddle.jshell.net/3egsLwyq/show/?editor_console=#services">Services</a>
+    <a href="https://fiddle.jshell.net/3egsLwyq/show/?editor_console=#projects">Projects</a>
+    <a href="https://fiddle.jshell.net/3egsLwyq/show/?editor_console=#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- 🚀 HERO SECTION -->
+<section class="hero" style="background-position-y: 0px;">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1>Not your regular website…</h1>
+    <p>Once you enter, there’s no going back.</p>
+    <a href="https://fiddle.jshell.net/3egsLwyq/show/?editor_console=#services" class="btn" style="box-shadow: none;">Explore Now</a>
+  </div>
+</section>
+
+<!-- 👑 ABOUT -->
+<section id="about" class="about" style="opacity: 1; transform: translateY(0px); transition: 1s;">
+  <h2>Who I Am</h2>
+  <p>
+    I’m a creative force driven by vision, precision, and the desire to stand out.
+    I specialize in web design, graphics, and digital experiences that don’t just look good —
+    they leave a mark.
+  </p>
+</section>
+
+<!-- ⚡ SERVICES -->
+<section id="services" class="services" style="opacity: 1; transform: translateY(0px); transition: 1s;">
+  <h2>What I Do</h2>
+
+  <div class="service-box">
+    <i class="fas fa-code"></i>
+    <h3>Web Development</h3>
+    <p>Modern, fast, and responsive websites engineered for impact.</p>
+  </div>
+
+  <div class="service-box">
+    <i class="fas fa-paint-brush"></i>
+    <h3>Graphics Design</h3>
+    <p>Creative visuals that define identity and command attention.</p>
+  </div>
+
+  <div class="service-box">
+    <i class="fas fa-shopping-cart"></i>
+    <h3>E-Commerce</h3>
+    <p>Complete online stores with seamless checkout and performance.</p>
+  </div>
+
+  <div class="service-box">
+    <i class="fas fa-building"></i>
+    <h3>Corporate Systems</h3>
+    <p>Advanced business websites with dashboards and integrations.</p>
+  </div>
+
+</section>
+
+<!-- 🧠 EXPERIENCE SECTION -->
+<section class="experience" style="opacity: 1; transform: translateY(0px); transition: 1s;">
+  <h2>Beyond Design</h2>
+  <p>
+    This isn’t just a website. It’s a system built with performance, security,
+    and user psychology at its core — designed to attract, engage, and convert.
+  </p>
+</section>
+
+<!-- 🖼 PROJECTS -->
+<section id="projects" class="projects" style="opacity: 1; transform: translateY(0px); transition: 1s;">
+  <h2>Featured Work</h2>
+
+  <div class="project-card">
+    <h3>Luxury Brand Site</h3>
+    <p>High-end UI/UX with immersive animations.</p>
+  </div>
+
+  <div class="project-card">
+    <h3>E-Commerce Platform</h3>
+    <p>Full shopping experience with payment integration.</p>
+  </div>
+
+  <div class="project-card">
+    <h3>Corporate System</h3>
+    <p>Dashboard + analytics + business tools.</p>
+  </div>
+
+</section>
+
+<!-- 🎵 EXTRA TOUCH -->
+<section class="music">
+  <i class="fas fa-music"></i>
+  <p>Creativity has a rhythm. I design to it.</p>
+</section>
+
+<!-- 📩 CONTACT -->
+<section id="contact" class="contact" style="opacity: 1; transform: translateY(0px); transition: 1s;">
+  <h2>Let’s Build Something Powerful</h2>
+  <p>Ready to stand out? Let’s create something unforgettable.</p>
+  <a href="https://fiddle.jshell.net/3egsLwyq/show/?editor_console=#" class="btn">Get In Touch</a>
+</section>
+
+<!-- 🔥 FOOTER -->
+<footer>
+  <p>© 2026 Martland.co — Built Different.</p>
+</footer>
+<script src="./script.js.download"></script>
+
+<script defer="" src="./v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;95d4af946c9a4d229ea725f950960b54&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+  
+
+    <script type="text/javascript">
+
+/* 🔥 SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener("click", function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute("href"));
+    if (target) {
+      target.scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+  });
+});
+
+
+/* 🔥 NAVBAR SCROLL EFFECT */
+const header = document.querySelector("header");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 50) {
+    header.style.background = "rgba(0,0,0,0.8)";
+    header.style.boxShadow = "0 5px 20px rgba(0,0,0,0.5)";
+  } else {
+    header.style.background = "rgba(0,0,0,0.4)";
+    header.style.boxShadow = "none";
+  }
+});
+
+
+/* 🔥 SCROLL REVEAL ANIMATION */
+const revealElements = document.querySelectorAll(
+  ".about, .services, .experience, .projects, .contact"
+);
+
+const revealOnScroll = () => {
+  const windowHeight = window.innerHeight;
+
+  revealElements.forEach(el => {
+    const elementTop = el.getBoundingClientRect().top;
+
+    if (elementTop < windowHeight - 100) {
+      el.style.opacity = "1";
+      el.style.transform = "translateY(0)";
+      el.style.transition = "all 1s ease";
+    }
+  });
+};
+
+/* INITIAL STATE (hidden before reveal) */
+revealElements.forEach(el => {
+  el.style.opacity = "0";
+  el.style.transform = "translateY(50px)";
+});
+
+window.addEventListener("scroll", revealOnScroll);
+
+
+/* 🔥 BUTTON HOVER PULSE EFFECT */
+const buttons = document.querySelectorAll(".btn");
+
+buttons.forEach(btn => {
+  btn.addEventListener("mouseenter", () => {
+    btn.style.boxShadow = "0 0 20px gold";
+  });
+
+  btn.addEventListener("mouseleave", () => {
+    btn.style.boxShadow = "none";
+  });
+});
+
+
+/* 🔥 PARALLAX HERO EFFECT */
+const hero = document.querySelector(".hero");
+
+window.addEventListener("scroll", () => {
+  let offset = window.scrollY;
+  hero.style.backgroundPositionY = offset * 0.5 + "px";
+});
+
+
+/* 🔥 SIMPLE CURSOR GLOW EFFECT */
+const cursor = document.createElement("div");
+cursor.style.width = "20px";
+cursor.style.height = "20px";
+cursor.style.borderRadius = "50%";
+cursor.style.position = "fixed";
+cursor.style.pointerEvents = "none";
+cursor.style.background = "rgba(255,215,0,0.6)";
+cursor.style.boxShadow = "0 0 20px gold";
+cursor.style.transform = "translate(-50%, -50%)";
+cursor.style.zIndex = "9999";
+
+document.body.appendChild(cursor);
+
+document.addEventListener("mousemove", e => {
+  cursor.style.left = e.clientX + "px";
+  cursor.style.top = e.clientY + "px";
+});
+
+
+/* 🔥 PAGE LOAD FADE-IN */
+window.addEventListener("load", () => {
+  document.body.style.opacity = "1";
+  document.body.style.transition = "opacity 1.5s ease";
+});
+
+  </script><div style="width: 20px; height: 20px; border-radius: 50%; position: fixed; pointer-events: none; background: rgba(255, 215, 0, 0.6); box-shadow: gold 0px 0px 20px; transform: translate(-50%, -50%); z-index: 9999; left: 488px; top: 4px;"></div>
+
+  <script>
+    // tell the embed parent frame the height of the content
+    if (window.parent && window.parent.parent){
+      window.parent.parent.postMessage(["resultsFrame", {
+        height: document.body.getBoundingClientRect().height,
+        slug: "3egsLwyq"
+      }], "*")
+    }
+
+    // always overwrite window.name, in case users try to set it manually
+    window.name = "result"
+  </script>
+
+  <script>
+    const allLines = []
+    const cssElement = document.querySelector("#compiled-css")
+
+    window.addEventListener("message", (message) => {
+        if (message.data.console){
+          let insert = document.querySelector("#insert")
+          allLines.push(message.data.console.payload)
+          insert.innerHTML = allLines.join(";\r")
+
+          let result = eval.call(null, message.data.console.payload)
+          if (result !== undefined){
+            console.log(result)
+          }
+        }
+
+      if (message.data.css){
+        cssElement.textContent = message.data.css.payload
+      }
+
+      if (message.data.html){
+        document.body.innerHTML = message.data.html.payload
+      }
+    })
+
+    if (window.parent){
+      window.parent.postMessage({loaded: true}, "*")
+    }
+  </script>
+</body></html>
